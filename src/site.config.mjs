@@ -137,11 +137,9 @@ export const home = {
           "Documentation and guides are available on GitHub.",
           "You can also share the documentation with your preferred AI assistant to get help with setup, customization, or Plugin development.",
         ],
-        // Set `href` when the public documentation is ready for this version
-        // (e.g. https://github.com/operon-design-lab/interlayer-docs).
         link: {
           label: "View Documentation ↗",
-          href: "",
+          href: "https://github.com/operon-design-lab/interlayer-docs",
         },
       },
       {
