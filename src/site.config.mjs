@@ -12,10 +12,12 @@ export const product = {
 
 // "coming-soon": the Download buttons are shown disabled.
 // "available":   the Download buttons link to `url`.
+// The DMG is published as a GitHub Release (Pre-release) on the public
+// distribution repository (no source code).
 export const download = {
   status: "available",
-  // TODO: Replace with verified release URL when ready.
-  url: "#todo-download-url",
+  version: "0.1.0-beta.2",
+  url: "https://github.com/operon-design-lab/interlayer-releases/releases/download/v0.1.0-beta.2/InterLayer-0.1.0-beta.2-arm64.dmg",
   label: "Download Free Beta",
   comingSoonLabel: "Download Free Beta",
   platform: "Free Beta for macOS",
@@ -104,7 +106,7 @@ export const home = {
   download: {
     heading: "Make your Mac yours.",
     lead: "InterLayer is free to try. Download the beta and start creating your own controls.",
-    supportingText: "Apple Silicon · macOS 26+",
+    supportingText: `Version ${download.version} · Apple Silicon · macOS 26+`,
   },
   information: {
     heading: "Information",
@@ -135,10 +137,11 @@ export const home = {
           "Documentation and guides are available on GitHub.",
           "You can also share the documentation with your preferred AI assistant to get help with setup, customization, or Plugin development.",
         ],
-        // TODO: Replace `href` with verified public GitHub documentation URL when ready.
+        // Set `href` when the public documentation is ready for this version
+        // (e.g. https://github.com/operon-design-lab/interlayer-docs).
         link: {
           label: "View Documentation ↗",
-          href: "#todo-documentation-url",
+          href: "",
         },
       },
       {
