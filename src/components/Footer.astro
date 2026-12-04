@@ -8,6 +8,9 @@ const isOperon = siteTarget === "operon";
       <a href="/">{isOperon ? company.heading.main : product.name}</a>
       <a href="/company">Company</a>
       <a href="/company#contact">Contact</a>
+      {footer.links && footer.links.map((item) => (
+        <a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>
+      ))}
     </nav>
     <p class="copyright">{footer.copyright}</p>
   </div>

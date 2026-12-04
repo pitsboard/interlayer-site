@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Media from "../components/Media.astro";
 import DownloadButton from "../components/DownloadButton.astro";
 import { product, download, home, portal, siteTarget } from "../site.config.mjs";
-const { hero, sidecar, anywhere, useCases, studio, studiosIntro, studios } = home;
+const { hero, sidecar, anywhere, useCases, studio, studiosIntro, studios, download: downloadSection, information } = home;
 const isOperon = siteTarget === "operon";
 ---
 {isOperon ? (
@@ -47,7 +47,10 @@ const isOperon = siteTarget === "operon";
         <p class="lead">{hero.lead}</p>
         <div class="cta">
           <DownloadButton />
-          <span class="cta-note">{download.platform}</span>
+          <div class="cta-meta">
+            <span class="cta-platform">{download.platform}</span>
+            {download.note && <span class="cta-subnote">{download.note}</span>}
+          </div>
         </div>
       </div>
       <div class="container wide">
@@ -116,16 +119,46 @@ const isOperon = siteTarget === "operon";
     <section class="section download" id="download">
       <div class="container center">
         <img class="app-icon" src={product.icon} alt="" width="88" height="88" />
-        <h2>{home.download.heading}</h2>
+        <h2>{downloadSection.heading}</h2>
+        <p class="lead">{downloadSection.lead}</p>
         <div class="cta">
           <DownloadButton />
+          <p class="cta-note">{downloadSection.supportingText}</p>
         </div>
-        <div class="requirements">
-          <h3>{download.requirements.heading}</h3>
-          <ul>
-            {download.requirements.items.map((item) => <li>{item}</li>)}
-          </ul>
-          <p class="fine-print">Note: {download.requirements.note}</p>
+      </div>
+    </section>
+
+    <section class="section information" id="information" aria-labelledby="information-heading">
+      <div class="container">
+        <h2 class="information-heading" id="information-heading">{information.heading}</h2>
+        <div class="accordion">
+          {information.items.map((item) => (
+            <details class="accordion-item">
+              <summary class="accordion-summary">
+                <span class="accordion-title">{item.title}</span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="accordion-content">
+                {item.bullets && (
+                  <ul>
+                    {item.bullets.map((bullet) => <li>{bullet}</li>)}
+                  </ul>
+                )}
+                {item.paragraphs && item.paragraphs.map((text) => <p>{text}</p>)}
+                {item.link && item.link.href && (
+                  <p class="accordion-link">
+                    <a
+                      href={item.link.href}
+                      target={item.link.href.startsWith("http") ? "_blank" : undefined}
+                      rel={item.link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    >
+                      {item.link.label}
+                    </a>
+                  </p>
+                )}
+              </div>
+            </details>
+          ))}
         </div>
       </div>
     </section>

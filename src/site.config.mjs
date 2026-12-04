@@ -10,25 +10,17 @@ export const product = {
   icon: "/icon.png",
 };
 
-// "coming-soon": the Download buttons show Coming Soon and link nowhere.
+// "coming-soon": the Download buttons are shown disabled.
 // "available":   the Download buttons link to `url`.
 export const download = {
-  status: "coming-soon",
-  url: "",
-  label: "Download Beta",
-  comingSoonLabel: "Coming Soon",
-  platform: "Beta for macOS",
-  // System Requirements, shown under the Download button.
-  requirements: {
-    heading: "System Requirements",
-    items: [
-      "Mac with Apple Silicon (M1 or later)",
-      "macOS 26 or later",
-      "macOS 27 or later for direct touchscreen use on supported Macs",
-      "iPad with Sidecar support for touch-panel use",
-    ],
-    note: "InterLayer also works with a mouse or trackpad. An iPad is not required.",
-  },
+  status: "available",
+  // TODO: Replace with verified release URL when ready.
+  url: "#todo-download-url",
+  label: "Download Free Beta",
+  comingSoonLabel: "Download Free Beta",
+  platform: "Free Beta for macOS",
+  note: "Free to use. No subscription required.",
+  supportingText: "Apple Silicon · macOS 26+",
 };
 
 // Media: put files in /public/media/ and set `src` (e.g. "/media/hero.mp4").
@@ -38,7 +30,7 @@ export const home = {
   hero: {
     eyebrow: "InterLayer",
     heading: "Your workspace, wherever you go.",
-    lead: "A touch control layer for your Mac. Place buttons and dials on screen and send shortcuts to the app you are working in.",
+    lead: "A customizable control layer for your Mac. Create buttons and dials, then control your apps with an iPad via Sidecar — or simply use your mouse.",
     media: { src: "/media/il_lp_hero.png", alt: "InterLayer running on a Mac and an iPad", label: "Hero image / video — Mac + iPad", ratio: "16 / 9" },
   },
   sidecar: {
@@ -110,7 +102,81 @@ export const home = {
     },
   ],
   download: {
-    heading: "InterLayer for macOS",
+    heading: "Make your Mac yours.",
+    lead: "InterLayer is free to try. Download the beta and start creating your own controls.",
+    supportingText: "Apple Silicon · macOS 26+",
+  },
+  information: {
+    heading: "Information",
+    items: [
+      {
+        title: "System Requirements",
+        bullets: [
+          "Mac with Apple Silicon (M1 or later)",
+          "macOS 26 or later",
+          "macOS 27 or later for direct touchscreen use on supported Macs",
+          "iPad with Sidecar support for touch-panel use",
+        ],
+        paragraphs: [
+          "InterLayer also works with a mouse or trackpad. An iPad is not required.",
+        ],
+      },
+      {
+        title: "Free Beta & Pricing",
+        paragraphs: [
+          "InterLayer is currently available as a free beta.",
+          "We intend to keep its core features free, even after the beta period.",
+          "Optional paid features or services may be introduced in the future.",
+        ],
+      },
+      {
+        title: "Help & Documentation",
+        paragraphs: [
+          "Documentation and guides are available on GitHub.",
+          "You can also share the documentation with your preferred AI assistant to get help with setup, customization, or Plugin development.",
+        ],
+        // TODO: Replace `href` with verified public GitHub documentation URL when ready.
+        link: {
+          label: "View Documentation ↗",
+          href: "#todo-documentation-url",
+        },
+      },
+      {
+        title: "Plugins & Community",
+        paragraphs: [
+          "InterLayer supports custom Profiles, Plugins, and Packs.",
+          "You are welcome to create, export, and share your own creations.",
+          "We are also developing the InterLayer Library, a place to discover and share community creations.",
+          "Policies for commercial distribution may evolve as the ecosystem develops.",
+        ],
+        // Set `href` when the InterLayer Library is ready for public promotion.
+        link: {
+          label: "InterLayer Library ↗",
+          href: "",
+        },
+      },
+      {
+        title: "Distribution & Intellectual Property",
+        paragraphs: [
+          "Creators are responsible for ensuring they have the necessary rights to use and distribute their content, including images, icons, logos, designs, and code.",
+          "InterLayer does not grant rights to third-party intellectual property or endorse independent third-party creations.",
+          "Content published through the official InterLayer Library may be reviewed or removed if it infringes third-party rights or violates our policies.",
+          "For intellectual property concerns, please contact us.",
+        ],
+        link: {
+          label: "Contact ↗",
+          href: "/company#contact",
+        },
+      },
+      {
+        title: "Open Development",
+        paragraphs: [
+          "InterLayer is not currently open source.",
+          "However, we plan to gradually publish selected components, technical documentation, and development resources.",
+          "Our goal is to make InterLayer easier to extend, customize, and build upon.",
+        ],
+      },
+    ],
   },
 };
 
@@ -182,4 +248,8 @@ export const company = {
 
 export const footer = {
   copyright: "© OPERON DESIGN LAB",
+  links: [
+    { label: "Discord", href: "https://discord.gg/JcW9V68KWR" },
+    { label: "X", href: "https://x.com/operondesign" },
+  ],
 };

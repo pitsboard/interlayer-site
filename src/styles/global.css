@@ -155,11 +155,25 @@ p {
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.button:hover:not(.is-disabled) {
+  opacity: 0.88;
+}
+
+.button:active:not(.is-disabled) {
+  transform: scale(0.99);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
 }
 
 .button.large {
-  min-height: 52px;
-  padding: 0 28px;
+  min-height: 54px;
+  padding: 0 32px;
   font-size: 17px;
 }
 
@@ -177,16 +191,34 @@ p {
 
 .cta {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px 20px;
+  gap: 14px;
   margin-top: 40px;
+}
+
+.cta-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.cta-platform {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.cta-subnote {
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .cta-note {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .fine-print {
@@ -247,10 +279,6 @@ p {
 
 /* Download */
 
-.download {
-  padding-bottom: var(--section-space);
-}
-
 .app-icon {
   margin: 0 auto 28px;
 }
@@ -259,29 +287,173 @@ p {
   margin-top: 32px;
 }
 
-.requirements {
-  max-width: 520px;
-  margin: 56px auto 0;
+/* Information accordion */
+
+.information {
+  padding-top: clamp(72px, 9vw, 120px);
+  padding-bottom: var(--section-space);
 }
 
-.requirements h3 {
+.information-heading {
+  margin-bottom: 20px;
+  font-size: clamp(20px, 2.4vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.accordion {
+  border-top: 1px solid var(--line);
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.accordion-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 16px 0;
+  color: var(--text);
   font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease;
 }
 
-.requirements ul {
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
+.accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-summary::marker {
+  content: "";
+}
+
+.accordion-summary:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.accordion-title {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.accordion-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.accordion-summary:hover .accordion-icon,
+.accordion-item[open] .accordion-icon {
+  color: var(--text);
+}
+
+.accordion-icon::before,
+.accordion-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.accordion-icon::before {
+  width: 12px;
+  height: 1.5px;
+}
+
+.accordion-icon::after {
+  width: 1.5px;
+  height: 12px;
+}
+
+.accordion-item[open] .accordion-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0;
+}
+
+.accordion-content {
+  max-width: 720px;
+  padding: 0 0 24px;
   color: var(--muted);
   font-size: 15px;
+  line-height: 1.65;
+  animation: accordion-open 0.18s ease-out;
 }
 
-.requirements li + li {
+@keyframes accordion-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.accordion-content ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.accordion-content li + li {
   margin-top: 6px;
 }
 
-.requirements .fine-print {
+.accordion-content ul + p,
+.accordion-content p + p {
+  margin-top: 12px;
+}
+
+.accordion-link {
   margin-top: 16px;
+}
+
+.accordion-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.accordion-link a:hover {
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .accordion-summary,
+  .accordion-icon,
+  .accordion-icon::before,
+  .accordion-icon::after,
+  .accordion-link a {
+    transition: none;
+  }
+
+  .accordion-content {
+    animation: none;
+  }
 }
 
 /* Header and footer */
